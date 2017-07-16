@@ -3,9 +3,10 @@
 
 [EN](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo-en) | 中文
 
-# 示例  - Baxter抓取DMP轨迹强化学习
-***
+# 示例 - Baxter抓取DMP轨迹强化学习
+![exprement_image](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/blob/master/image/exprement.png)
 
+<br /><br />
 >## 导航栏
 1. <a href="#Summary">概要</a>
 2. <a href="#Video">示例视频</a>
