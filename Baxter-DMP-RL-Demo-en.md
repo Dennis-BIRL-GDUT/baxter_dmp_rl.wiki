@@ -1,16 +1,15 @@
-Welcome to the baxter_DMP_RL wiki!
-
 <a name="Top"></a>
 [\<< back to Mainpage](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo)
 
 EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo-cn)
 
-#Demo 1 - Face Follower
-***
-***
+## Demo: Baxter pick project which uses DMP trajectory and reinforcement learning. 
+![exprement_image](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/blob/master/image/exprement.png)
 
 
->#####Navigation
+<br /><br /><br />
+
+>## Navigation
 1. <a href="#Summary">Summary</a>
 2. <a href="#Video">Video</a>
 3. <a href="#Quickstart">Quickstart</a>
@@ -21,32 +20,32 @@ EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-
 
 
 <a name="Summary"></a>
-###Summary
+### Summary
 ***
-*face_follower* is a node that makes the baxter recognize your face and keep its face following yours.<br />
+*fDMP RL project* is a node that makes the baxter genarate DMP tratcory and .<br />
 So far this node has been tested on ROS Hydro powered by Ubuntu 12.04 only. If you got any problem with the code, please contact us.<br />
 #####Files Location:
 - ./demos/demos_sysu_baxter/src/face_follower.py
 - ./demos/demos_sysu_baxter/launch/face_follwer.launch
 
-#####Subscriptions:
+##### Subscriptions:
 - /cameras/head_camera/camera_info (remap from /camera_info)
 - /roi
 
-#####Publications:
+##### Publications:
 - /robot/head/command_head_pan
 <br /><br /><br />
 
 
 <a name="Video"></a>
-###Video
+### Video
 ***
 Uploading...It will coming soon!
 <br /><br /><br />
 
 
 <a name="Quickstart"></a>
-###Quickstart
+### Quickstart
 ***
 Beofore you run this node, please make sure your computer have been connected to the baxter. And launch:
 
@@ -57,7 +56,7 @@ To read more detail or find the solutions to some problems, please refer to <a h
 
 
 <a name="Structure"></a>
-###Structure
+### Structure
 ***
 When you fire up the launch file above, it starts up 4 nodes.<br />
 The **1st** one turn off the *left_hand_camera* and the **2nd** one turn on the *head_camera*. Because only two cameras can be on at the same time due to limited bandwidth capabilities. [See the official announcement](http://sdk.rethinkrobotics.com/wiki/Camera_Control_Tool)<br />
@@ -67,7 +66,7 @@ The **4th** node is exactly the one we created for following your face using PD 
 
 
 <a name="FAQ"></a>
-###FAQ
+### FAQ
 ***
 **Q1**. Can I make the image processing faster/more precise?<br />
 **A1**. Of course. The default resolution of *head_camera* is 480x300. You can change it in the launch file. Please choose one of the resolutions below: 1280x800, 960x600, 640x400, 480x300, 384x240, 320x200. The larger the resolution you choose, the slower the image processing will be, but more percise to detect a face. <br />
