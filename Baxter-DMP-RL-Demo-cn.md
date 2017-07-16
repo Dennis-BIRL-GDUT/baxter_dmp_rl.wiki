@@ -1,7 +1,7 @@
 <a name="Top"></a>
 [\<< 返回主页](http://www.github.com/birlrobotics/birl_baxter/wiki/mainpage_cn)
 
-[EN](http://www.github.com/birlrobotics/birl_baxter/wiki/face_follower_en) | 中文
+[EN](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo-en) | 中文
 
 #示例 1 - 脸部跟随
 ***
