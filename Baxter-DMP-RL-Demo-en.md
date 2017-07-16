@@ -3,14 +3,16 @@
 
 EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo-cn)
 
-## Demo: Baxter pick project which uses DMP trajectory and reinforcement learning. 
+## Demo: Baxter pick project which uses DMP trajectory and reinforcement learning.
 ![exprement_image](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/blob/master/image/exprement.png)
-
 
 <br /><br /><br />
 
 >## Navigation
 1. <a href="#Summary">Summary</a>
+  1. <a href="#Files Location">Files Location</a>
+  1. <a href="#Subscriptions">Subscriptions</a>
+  1. <a href="#Publications">Publications</a>
 2. <a href="#Video">Video</a>
 3. <a href="#Quickstart">Quickstart</a>
 4. <a href="#Structure">Structure</a>
@@ -19,77 +21,97 @@ EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-
 <br /><br /><br />
 
 
+
+
+
 <a name="Summary"></a>
-### Summary
+### 1 Summary
 ***
-*fDMP RL project* is a node that makes the baxter genarate DMP tratcory and .<br />
-So far this node has been tested on ROS Hydro powered by Ubuntu 12.04 only. If you got any problem with the code, please contact us.<br />
-#####Files Location:
-- ./demos/demos_sysu_baxter/src/face_follower.py
-- ./demos/demos_sysu_baxter/launch/face_follwer.launch
+**Baxter DMP RL Demo** is a package that makes the baxter arm genarate DMP trajectory and uses reinforcement learning to learn which trajectory is the optimal one .<br />
+So far this package has been tested on **ROS indigo** powered by Ubuntu 14.04 only. If you got any problem with the code, please contact us.<br />
+<a name="Files Location">
+##### 1.1 Files Location:
+- ./baxter_DMP_RL/scripts/...
+- ./baxter_DMP_RL/src/...
+<a name="Subscriptions">
+##### 1.2 Subscriptions:
+- ./robotiq/robotiq_force_torque_sensor/nodes/rq_sensor.cpp
+- geometry_msgs.msg.WrenchStamped massage<br />
+<a name="Publications">
+##### 1.3 Publications:
+- In this demo i publish 5 topics which is :
 
-##### Subscriptions:
-- /cameras/head_camera/camera_info (remap from /camera_info)
-- /roi
+  > action1_reward, type is std_msgs.Float32<br />
+   action2_reward, type is std_msgs.Float32<br />
+   action3_reward, type is std_msgs.Float32<br />
+   action4_reward, type is std_msgs.Float32<br />
+   action5_reward, type is std_msgs.Float32<br />
 
-##### Publications:
-- /robot/head/command_head_pan
+   This topic which used to plot reward curve.
+
 <br /><br /><br />
 
 
 <a name="Video"></a>
-### Video
-***
-Uploading...It will coming soon!
+### 2 Video
+<video id="video" controls="" preload="none" poster="https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/blob/master/image/exprement.png">
+      <source id="mp4" src="http://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
+      <p>Your user agent does not support the HTML5 Video element.</p>
+    </video>
+
+
 <br /><br /><br />
 
 
 <a name="Quickstart"></a>
-### Quickstart
-***
-Beofore you run this node, please make sure your computer have been connected to the baxter. And launch:
+### 3 Quickstart
 
-    $ roslaunch baxter_demos baxter_face_follower.launch
-    
+***
+
+Beofore you run this demo, please read the README file carefully, and then make sure your computer have been connected to the baxter. And run:
+```
+$ rosrun dmp dmp_joint_trajectory_action_server.py
+$ rosrun dmp Baxter_DMP_RL_joint_trajectory_learn_client.py
+```
 To read more detail or find the solutions to some problems, please refer to <a href="#FAQ">**FAQ**</a> part below.
 <br /><br /><br />
 
 
 <a name="Structure"></a>
-### Structure
+### 4 Structure
+
 ***
-When you fire up the launch file above, it starts up 4 nodes.<br />
-The **1st** one turn off the *left_hand_camera* and the **2nd** one turn on the *head_camera*. Because only two cameras can be on at the same time due to limited bandwidth capabilities. [See the official announcement](http://sdk.rethinkrobotics.com/wiki/Camera_Control_Tool)<br />
-The **3rd** node it starts is the *face_tracker2* from rbx1 code. We use this node to do the face recognition. This means you should git a copy of rbx1 code into your baxter workspace. To download rbx1 code, please refer to **FAQ** part <a href="#Q2">**Q2**</a>.<br />
-The **4th** node is exactly the one we created for following your face using PD Algorithm.
+
+When you run the **dmp_joint_trajectory_action_server.py** python node above, it creat a trajectory server.<br />
+If you want read more details please move this website : [Joint Trajectory Playback Example](http://sdk.rethinkrobotics.com/wiki/Joint_Trajectory_Playback_Example).<br />
+When you run Baxter_DMP_RL_joint_trajectory_learn_client.py python node, it will creat a DMP instance and reinforcement learning agent, DMP instance will running a DMP trajectory point, but the trajectory is randomly genarated by reinforcement learning agent, and the RL agent will give a reward to each trajectory and learn a optimal trajectory.<br />
+ If you want learn more about the ROS DMP package please go to this website [ROS DMP package](http://wiki.ros.org/dmp), move to this RL off-policy wiki to learn more about [RL Q-learning](https://en.wikipedia.org/wiki/Q-learning).
+
 <br /><br /><br />
 
 
 <a name="FAQ"></a>
 ### FAQ
+
 ***
-**Q1**. Can I make the image processing faster/more precise?<br />
-**A1**. Of course. The default resolution of *head_camera* is 480x300. You can change it in the launch file. Please choose one of the resolutions below: 1280x800, 960x600, 640x400, 480x300, 384x240, 320x200. The larger the resolution you choose, the slower the image processing will be, but more percise to detect a face. <br />
+
+**Q1**. Can I genarating the DMP trajectory by myself ?<br />
+**A1**. Ofcouse you can! <br />
+1. Before you genarating a DMP trajectory, you should learn this example:
+[Joint Trajectory Playback Example](http://sdk.rethinkrobotics.com/wiki/Joint_Trajectory_Playback_Example).<br /> This example wil tell you how to genarate a joint trajectory, which is input data of DMP.<br />
+2. And then run:
+```
+rosrun dmp dmp_server
+rosrun dmp baxter_r_arm_dmp.py
+```
+[Tip]: please make sure your joint trajectory are input to the dmp baxter_r_arm_dmp.py file.<br />
+
 <br />
 <a name="Q2"></a>
-**Q2**. Why I got "ResourceNotFound: rbx1_vision" and cannot launch the demo?<br />
-**A2**. It seems that you didn't download the rbx1 code correctly. Follow the commands below (for Hydro Version):
+**Q2**. I don't have the **Robotiq force torque sensor**, What shoule I do?<br />
+**A2**. If you don't have Robotiq force touque sensor, which means you can't run this deno on the real Baxter robot, but I still have a sulotion, you can run this node in your gazebo simulator:
+ 1. I will uptate this sulotion next time.
 
-    $ roscd 
-    $ cd src 
-	$ git clone https://github.com/pirobot/rbx1.git
-	$ cd rbx1
-	$ git checkout hydro_devel
-	$ cd ..
-	$ catkin_make
-	
 <br />
-**Q3**. Why I got "Failed to get current head state from /robot/head/head_state" and process abort?<br />
-**A3**. Ensure you can connect to the baxter. If you type:
-
-    $ rostopic list | grep head_sate
-    
-Then you should see topic */robot/head/head_state*.
-
-
-
+## !!! Warning !!!
+ If you hit the **Emergency** button, **please remmber kill the  dmp_server node first**, and then release the Emergency button. Otherwise, the robot arm will move super fast.
