@@ -20,10 +20,6 @@ EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-
 
 <br /><br /><br />
 
-
-
-
-
 <a name="Summary"></a>
 ### 1 Summary
 ***
@@ -54,7 +50,6 @@ So far this package has been tested on **ROS indigo** powered by Ubuntu 14.04 on
 
 <br /><br /><br />
 
-
 <a name="Video"></a>
 ### 2 Video
 ***
@@ -63,15 +58,12 @@ So far this package has been tested on **ROS indigo** powered by Ubuntu 14.04 on
       <p>Your user agent does not support the HTML5 Video element.</p>
     </video>
 
-
 <br /><br /><br />
-
 
 <a name="Quickstart"></a>
 ### 3 Quickstart
 
 ***
-
 Beofore you run this demo, please read the README file carefully, and then make sure your computer have been connected to the baxter. And run:
 ```
 $ rosrun dmp dmp_joint_trajectory_action_server.py
@@ -80,12 +72,10 @@ $ rosrun dmp Baxter_DMP_RL_joint_trajectory_learn_client.py
 To read more detail or find the solutions to some problems, please refer to <a href="#FAQ">**FAQ**</a> part below.
 <br /><br /><br />
 
-
 <a name="Structure"></a>
 ### 4 Structure
 
 ***
-
 When you run the **dmp_joint_trajectory_action_server.py** python node above, it creat a trajectory server.<br />
 If you want read more details please move this website: [Joint Trajectory Playback Example](http://sdk.rethinkrobotics.com/wiki/Joint_Trajectory_Playback_Example).<br />
 When you run Baxter_DMP_RL_joint_trajectory_learn_client.py python node, it will creat a DMP instance and reinforcement learning agent, DMP instance will running a DMP trajectory point, but the trajectory is randomly genarated by reinforcement learning agent, and the RL agent will give a reward to each trajectory and learn a optimal trajectory.<br />
@@ -93,12 +83,10 @@ When you run Baxter_DMP_RL_joint_trajectory_learn_client.py python node, it will
 
 <br /><br /><br />
 
-
 <a name="FAQ"></a>
 ### FAQ
 
 ***
-
 **Q1**. Can I genarating the DMP trajectory by myself ?<br />
 **A1**. Ofcouse you can! <br />
 1. Before you genarating a DMP trajectory, you should learn this example:
