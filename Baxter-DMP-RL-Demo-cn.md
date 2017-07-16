@@ -3,89 +3,104 @@
 
 [EN](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo-en) | 中文
 
-#示例 1 - 脸部跟随
+# 示例  - Baxter抓取DMP轨迹强化学习
 ***
 ***
 
-
->#####导航栏
+>## 导航栏
 1. <a href="#Summary">概要</a>
 2. <a href="#Video">示例视频</a>
 3. <a href="#Quickstart">运行</a>
 4. <a href="#Structure">程序框架</a>
 5. <a href="#FAQ">常见问题</a>
 
-<br /><br /><br />
-
+<br /><br />
 
 <a name="Summary"></a>
-###概要
+### 1 概要
 ***
-*baxter_face_follower* 是一个使 baxter 识别你的脸并进行跟随的程序结点 (node) 。<br />
-到目前为止这个程序结点 (node) 只在运行于 Ubuntu 12.04 的 ROS Hydro 版本上进行测试。如果你在该版本或者其它版本上运行我们的代码期间遇到问题，请联系我们。<br />
-#####文件位置:
-- ./demos/demos_sysu_baxter/src/face_follower.py
-- ./demos/demos_sysu_baxter/launch/face_follwer.launch
+**Baxter DMP RL Demo** 是一个程序包，可以让Baxter机器人学习一个DMP范化之后的抓取轨迹，同时用强化学得到一条最优抓取轨迹。<br />
+目前这个程序包只在**ROS indigo**Ubuntu14.04版本上测试通过, 如果你在测试这个包时遇到任何问题，请在github上通知我。<br />
+<a name="Files Location">
 
-#####订阅的话题 (Subscriptions):
-- /cameras/head_camera/camera_info (remap from /camera_info)
-- /roi
+##### 1.1 文件位置:
+- ./baxter_DMP_RL/scripts/...
+- ./baxter_DMP_RL/src/...
+<a name="Subscriptions">
 
-#####发布的话题 (Publications):
-- /robot/head/command_head_pan
-<br /><br /><br />
+##### 1.2 消息订阅:
+- ./robotiq/robotiq_force_torque_sensor/nodes/rq_sensor.cpp
+- geometry_msgs.msg.WrenchStamped massage<br />
+<a name="Publications">
 
+##### 1.3 消息发布:
+- In this demo i publish 5 topics which is :
+
+  > action1_reward, type is std_msgs.Float32<br />
+   action2_reward, type is std_msgs.Float32<br />
+   action3_reward, type is std_msgs.Float32<br />
+   action4_reward, type is std_msgs.Float32<br />
+   action5_reward, type is std_msgs.Float32<br />
+
+   这些发布的消息用于产生reward曲线。
+<br />
 
 <a name="Video"></a>
-###示例视频
+### 2 视频
 ***
-上传中……敬请期待！
-<br /><br /><br />
-
+<video id="video" controls="" preload="none" poster="https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/blob/master/image/exprement.png">
+      <source id="mp4" src="http://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
+      <p>你的网页无法支持HTML5视频元素.</p>
+    </video>
+<br />
 
 <a name="Quickstart"></a>
-###运行
+### 3 运行
+
 ***
-在你运行这个程序结点 (node) 前, 请确认你的电脑已经正确与 baxter 建立了连接。然后请在终端中运行：
-
-    $ roslaunch baxter_demos baxter_face_follower.launch
-    
-如果想要获取更多信息或者寻求帮助，可以参阅接下来的 <a href="#FAQ">**常见问题**</a> 部分。
-<br /><br /><br />
-
+在运行这个程序包之前请认真阅读README文件，里面有相关说明，同时请确认你的电脑已经链接上了Baxter机器人. 
+运行:
+```
+$ rosrun dmp dmp_joint_trajectory_action_server.py
+$ rosrun dmp Baxter_DMP_RL_joint_trajectory_learn_client.py
+```
+如果想要获取更多信息或者寻求帮助，或者请阅读常见问题部分<a href="#常见问题">**常见问题**</a> .
+<br /><br />
 
 <a name="Structure"></a>
-###程序框架
-***
-当你运行上面所说的 launch 文件时，它按顺序启动了四个程序结点 (node) 。<br />
-**第一个**被启动的程序结点 (node) 关闭了 baxter 左手位置的摄像头 (*left_hand_camera*) 。**第二个**被启动的程序结点 (node) 打开了 baxter 头部位置的摄像头 (*head_camera*) 。这是因为基于 baxter 内部带宽的限制， baxter 身上同时开启的摄像头的数量最多只能达到2个。 [参阅官方说明文档](http://sdk.rethinkrobotics.com/wiki/Camera_Control_Tool)<br />
-**第三个**程序结点 (node) 运行了 rbx1 代码集中的 *face_tracker2* 。我们的代码需要该程序结点 (node) 进行人脸识别的计算。这意味着你需要先将 rbx1 的代码集下载到你本地的工作空间 (workspace) 中。下载 rbx1 代码，请参阅**常见问题**部分的<a href="#Q2">Q2</a>。<br />
-**第四个**程序结点 (node) 就是我们编写的用于跟踪脸部的，其中使用到了PD算法。
-<br /><br /><br />
+### 4 程序框架
 
+***
+当你运行 **dmp_joint_trajectory_action_server.py** 这个python节点,它会创建一个轨迹服务。<br />
+如果你需要知道更多的细节请参考这个网站: [Baxter关节轨迹点生成，回放教程](http://sdk.rethinkrobotics.com/wiki/Joint_Trajectory_Playback_Example).<br />
+当你运行 Baxter_DMP_RL_joint_trajectory_learn_client.py 这个python节点, 它会创建一个DMP轨迹实例和一个强化学习智能体，DMP实例能够运行DMP轨迹点，但是这些DMP轨迹强化学习只能体是随机产生的，强化学习智能体会更具当前的力反馈信息反馈给当前的范化的DMP轨迹一个奖励值，然后学习到一条最优的抓取轨迹。<br />
+ 如果你要了解更多关于ROS DMP程序包的相关信息，请参考这个网页 [ROS DMP package](http://wiki.ros.org/dmp), 强化学习off-policy Q-learning [RL Q-learning](https://en.wikipedia.org/wiki/Q-learning).
+<br />
 
 <a name="FAQ"></a>
-###常见问题
+### 5 常见问题
+
 ***
-**问1**. 可以让图像处理得更快/更精准些吗？<br />
-**答1**. 当然可以。默认的头部位置摄像头 (*head_camera*) 获取的图像分辨率为480x300。你可以在 launch 文件中对该参数进行更改。请在以下的分辨率中选择其中一个进行更改：1280x800, 960x600, 640x400, 480x300, 384x240, 320x200。选择的分辨率越大，图像处理的速度会越慢，但对脸部的识别会更加精确。<br />
+
+**Q1** 我可以自己产生DMP轨迹吗 ?<br />
+**A1** 当然可以! <br />
+1. 在你自己用DMP程序包产生DMP轨迹前，你需要去了解这个教程：
+[Baxter关节角记录回放教程](http://sdk.rethinkrobotics.com/wiki/Joint_Trajectory_Playback_Example).<br /> This example will tell you how to generate a joint trajectory, which is input data of DMP.<br />
+2. 然后运行:
+```
+rosrun dmp dmp_server
+rosrun dmp baxter_r_arm_dmp.py
+```
+[Tip]: 请确保你自己产生的关节角轨迹点正确输入到了这个python脚本baxter_r_arm_dmp.py file.<br />
+
 <br />
 <a name="Q2"></a>
-**问2**. 为什么会出现错误提示 “ResourceNotFound: rbx1_vision” (无法定位 rbx1_vision 资源) 且无法正常运行程序？ <br />
-**答2**. 应该没有正确下载 rbx1 代码集导致的。根据下面的命令提示下载 Hydro 版本的 rbx1 代码集：
 
-    $ roscd 
-    $ cd src 
-	$ git clone https://github.com/pirobot/rbx1.git
-	$ cd rbx1
-	$ git checkout hydro_devel
-	$ cd ..
-	$ catkin_make
-	
+**Q2**. 我没有 **Robotiq的力传感器**, 怎么办?<br />
+
+**A2**. 如果你没有力传感器，则意味着你不能在真机器人上实现这个功能，但是这还是有办法的，你可以在Gazebo仿真器中运行这个程序：
+ 1. 我会在下一次更新中回答这个问题.
 <br />
-**问3**. 为什么出现错误提示 “Failed to get current head state from /robot/head/head_state” (无法从 /robot/head/head_state 话题中获得当前头部状态) 且进程终止了？<br />
-**答3**. 请确认你可以正常与 baxter 进行连接。如果你输入：
 
-    $ rostopic list | grep head_sate
-    
-正常情况下你会看到话题 (topic) */robot/head/head_state*。
+## !!! 警告 !!!
+ 如果你在实验的时候按下了**急停**按钮, **请千万记住先关掉这个节点 dmp_server**, 然后再松开急停按钮. 否则, 机器人会运动得非常快，这可能会伤到你
