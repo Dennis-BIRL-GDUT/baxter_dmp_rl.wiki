@@ -6,7 +6,7 @@ EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-
 ## Demo: Baxter pick project which uses DMP trajectory and reinforcement learning.
 ![exprement_image](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/blob/master/image/exprement.png)
 
-<br /><br /><br />
+<br /><br />
 
 >## Navigation
 1. <a href="#Summary">Summary</a>
@@ -18,7 +18,7 @@ EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-
 4. <a href="#Structure">Structure</a>
 5. <a href="#FAQ">FAQ</a>
 
-<br /><br /><br />
+<br /><br />
 
 <a name="Summary"></a>
 ### 1 Summary
@@ -48,7 +48,7 @@ So far this package has been tested on **ROS indigo** powered by Ubuntu 14.04 on
 
    This topic which used to plot reward curve.
 
-<br /><br /><br />
+<br /><br />
 
 <a name="Video"></a>
 ### 2 Video
@@ -58,7 +58,7 @@ So far this package has been tested on **ROS indigo** powered by Ubuntu 14.04 on
       <p>Your user agent does not support the HTML5 Video element.</p>
     </video>
 
-<br /><br /><br />
+<br /><br />
 
 <a name="Quickstart"></a>
 ### 3 Quickstart
@@ -70,7 +70,7 @@ $ rosrun dmp dmp_joint_trajectory_action_server.py
 $ rosrun dmp Baxter_DMP_RL_joint_trajectory_learn_client.py
 ```
 To read more detail or find the solutions to some problems, please refer to <a href="#FAQ">**FAQ**</a> part below.
-<br /><br /><br />
+<br /><br />
 
 <a name="Structure"></a>
 ### 4 Structure
@@ -81,7 +81,7 @@ If you want read more details please move this website: [Joint Trajectory Playba
 When you run Baxter_DMP_RL_joint_trajectory_learn_client.py python node, it will creat a DMP instance and reinforcement learning agent, DMP instance will running a DMP trajectory point, but the trajectory is randomly genarated by reinforcement learning agent, and the RL agent will give a reward to each trajectory and learn a optimal trajectory.<br />
  If you want learn more about the ROS DMP package please go to this website [ROS DMP package](http://wiki.ros.org/dmp), move to this RL off-policy wiki to learn more about [RL Q-learning](https://en.wikipedia.org/wiki/Q-learning).
 
-<br /><br /><br />
+<br /><br />
 
 <a name="FAQ"></a>
 ### FAQ
