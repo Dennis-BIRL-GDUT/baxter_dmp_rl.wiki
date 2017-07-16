@@ -1,5 +1,5 @@
 <a name="Top"></a>
-[\<< back to Mainpage](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo)
+[\<< back to Mainpage](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki)
 
 EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo-cn)
 
