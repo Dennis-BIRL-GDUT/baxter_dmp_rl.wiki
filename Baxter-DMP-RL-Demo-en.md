@@ -87,6 +87,7 @@ When you run Baxter_DMP_RL_joint_trajectory_learn_client.py python node, it will
 ### FAQ
 
 ***
+
 **Q1**. Can I genarating the DMP trajectory by myself ?<br />
 **A1**. Ofcouse you can! <br />
 1. Before you genarating a DMP trajectory, you should learn this example:
@@ -106,4 +107,4 @@ rosrun dmp baxter_r_arm_dmp.py
 
 <br />
 ## !!! Warning !!!
- If you hit the **Emergency** button, **please remmber kill the  dmp_server node first**, and then release the Emergency button. Otherwise, the robot arm will move super fast.
+ If you hit the **Emergency** button, **please remember kill the  dmp_server node first**, and then release the Emergency button. Otherwise, the robot arm will move super fast.
