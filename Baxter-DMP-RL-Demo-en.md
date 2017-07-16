@@ -1,7 +1,7 @@
 Welcome to the baxter_DMP_RL wiki!
 
 <a name="Top"></a>
-[\<< back to Mainpage](http://www.github.com/birlrobotics/birl_baxter/wiki/mainpage_en)
+[\<< back to Mainpage](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo)
 
 EN | [中文](https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/wiki/Baxter-DMP-RL-Demo-cn)
 
