@@ -33,7 +33,7 @@ So far this package has been tested on **ROS indigo** powered by Ubuntu 14.04 on
 <a name="Publications">
 
 ##### 1.3 Publications:
-- In this demo i publish 5 topics which is :
+- In this demo I publish 5 topics which are :
 
   > action1_reward, type is std_msgs.Float32<br />
    action2_reward, type is std_msgs.Float32<br />
