@@ -47,10 +47,8 @@ So far this package has been tested on **ROS indigo** powered by Ubuntu 14.04 on
 <a name="Video"></a>
 ### 2 Video
 ***
-<video id="video" controls="" preload="none" poster="https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/blob/master/image/exprement.png">
-      <source id="mp4" src="http://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
-      <p>Your user agent does not support the HTML5 Video element.</p>
-    </video>
+<a href=https://www.youtube.com/embed/SEYtoCJVFVo><img src="https://github.com/Dennis-BIRL-GDUT/baxter_DMP_RL/blob/master/image/exprement.png" /></a>
+[Youtube video link](https://www.youtube.com/embed/SEYtoCJVFVo)
 <br />
 
 <a name="Quickstart"></a>
